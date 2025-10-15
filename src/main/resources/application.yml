@@ -1,0 +1,22 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/helpdesk
+    username: helpdeskadmin
+    password: admin
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: true
+    properties:
+      org.hibernate.envers:
+        track_entities_changed_in_revision: true
+        global_with_modified_flag: true
+      hibernate:
+        format_sql: true
+
+server:
+  port: 8080
+jwt:
+  secret: "my-ultra-secure-secret-key-256-bits-long" # В реальном проекте используйте env-переменные!
+  expiration: 86400000 # 24 часа
